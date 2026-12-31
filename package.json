@@ -1,0 +1,63 @@
+{
+  "name": "@syzygy-pqc/telco-5g-rpki-verify",
+  "version": "1.0.0",
+  "description": "Apache-2.0 (€0 Forever) offline CLI & ESM verifier (24 fail-closed rules: TELCO-01..24) for 3GPP TS 33.501/TR 33.703 5G SA PQC & RFC 9954 SEPP N32, O-RAN WG11 (ETSI TS 104 104, 10ms-1s Near-RT RIC), IETF SIDROPS BGP RPKI/ASPA (draft-34 & 4.74x PQC-RPKI RP sizing), and strictly defensive post-Salt-Typhoon CALEA/3GPP TS 33.128 ADMF/MDF2/MDF3 enclave isolation (FCC 25-81 & AA25-239A) with real FIPS 203/204/205 verification via @noble/post-quantum.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "Syzygy Holdings B.V. (Standalone EU Entity)",
+  "homepage": "https://syzygy-pqc.eu/?telco=demo",
+  "bugs": {
+    "url": "https://github.com/arrowv14342492abdoul-ship-it/syzygy-telco-5g-rpki-verify/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arrowv14342492abdoul-ship-it/syzygy-telco-5g-rpki-verify.git"
+  },
+  "bin": {
+    "syzygy-telco-verify": "bin/telco-verify.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "bin/",
+    "dist/",
+    "src/",
+    "action.yml",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "SECURITY.md"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "keywords": [
+    "5g-sa-pqc",
+    "3gpp-ts-33501",
+    "rfc-9954",
+    "sepp-n32",
+    "o-ran-wg11",
+    "etsi-ts-104-104",
+    "bgp-rpki",
+    "aspa",
+    "sidrops",
+    "salt-typhoon-defense",
+    "aa25-239a",
+    "calea-defensive-enclave",
+    "post-quantum-cryptography",
+    "ml-kem-1024",
+    "ml-dsa-87",
+    "slh-dsa",
+    "sarif",
+    "cyclonedx-cbom"
+  ],
+  "dependencies": {
+    "@noble/post-quantum": "^0.8.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

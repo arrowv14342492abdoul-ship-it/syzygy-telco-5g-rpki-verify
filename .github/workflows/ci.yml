@@ -1,0 +1,45 @@
+name: CI — @syzygy-pqc/telco-5g-rpki-verify (24-Rule 5G SA PQC, O-RAN WG11, BGP RPKI/ASPA & Defensive LI Verifier)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+      - name: Install audited @noble/post-quantum runtime dependency
+        run: npm ci || npm install
+      - name: Run 55-test adversarial telecom, ASPA, LI & FIPS 203/204/205 test suite
+        run: npm test
+      - name: Run offline 24-rule CLI self-test
+        run: node bin/telco-verify.mjs --self-test
+      - name: Verify pre-bundled Node 24 Action offline execution
+        run: node dist/action.mjs
+      - name: Verify clean npm pack dry-run
+        run: npm pack --dry-run
+      - name: Publish with npm Sigstore provenance (on GitHub Release)
+        if: github.event_name == 'release'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "NPM_TOKEN not set; skipping publish."
+            exit 0
+          fi
+          npm publish --provenance --access public

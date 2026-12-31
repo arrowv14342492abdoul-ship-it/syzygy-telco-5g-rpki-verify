@@ -1,0 +1,36 @@
+name: 'SYZYGY Telco-Core — 5G SA PQC, O-RAN WG11, BGP RPKI/ASPA & Defensive LI Verifier (24 Rules)'
+description: 'Apache-2.0 offline 24-rule telecom security verifier (TELCO-01..24) with real FIPS 203/204/205 verification via @noble/post-quantum, OASIS SARIF 2.1.0 & CycloneDX 1.6 CBOM.'
+author: 'Syzygy Holdings B.V.'
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  bundle:
+    description: 'Path to JSON Telco-Core compliance bundle (omit to run built-in 24-rule golden self-test)'
+    required: false
+    default: ''
+  profile:
+    description: 'Audit profile: all | 5g | oran | bgp | li'
+    required: false
+    default: 'all'
+  strict:
+    description: 'Treat advisory MEDIUM/WARN findings (e.g., unadopted FCC WC 24-146 BGP NPRM readiness) as exit code 2 (true/false)'
+    required: false
+    default: 'false'
+  sarif-out:
+    description: 'Optional path to write OASIS SARIF 2.1.0 output'
+    required: false
+    default: ''
+  cbom-out:
+    description: 'Optional path to write dynamic OWASP CycloneDX 1.6 CBOM output'
+    required: false
+    default: ''
+  license:
+    description: 'Optional base64 or path to offline ML-DSA-87 .syzygy-lic.json Pro/Trial license'
+    required: false
+    default: ''
+
+runs:
+  using: 'node24'
+  main: 'dist/action.mjs'
