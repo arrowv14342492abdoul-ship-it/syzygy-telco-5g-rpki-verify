@@ -59,5 +59,9 @@
   "publishConfig": {
     "access": "public",
     "provenance": true
+  },
+  "scripts": {
+    "test": "node --test test/telco-5g-rpki-verify.test.mjs",
+    "selftest": "node bin/telco-verify.mjs --self-test"
   }
 }
